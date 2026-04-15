@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韦建名 | 硬件研发工程师个人主页</title>
+    <style>
+        :root {
+            --main-blue: #003366;
+            --tech-cyan: #00d4ff;
+            --bg-gray: #f8f9fa;
+            --text-dark: #2d3436;
+            --placeholder-bg: #e9ecef;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        body { background: var(--bg-gray); color: var(--text-dark); line-height: 1.6; }
+        
+        nav { background: rgba(0, 51, 102, 0.95); color: white; padding: 1rem 10%; position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(5px); }
+        .logo { font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 2rem; }
+        nav ul li a { color: white; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: var(--tech-cyan); }
+
+        header { 
+            height: auto; 
+            padding: 120px 20px 60px;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%); 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            color: white; text-align: center;
+        }
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: var(--placeholder-bg);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        header h1 { font-size: 3.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.2rem; color: var(--tech-cyan); font-weight: 300; margin-bottom: 2rem; }
+        .contact-fast { display: flex; gap: 20px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+
+        .section { padding: 80px 10%; }
+        h2.section-title { font-size: 2rem; color: var(--main-blue); border-left: 5px solid var(--tech-cyan); padding-left: 15px; margin-bottom: 40px; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .tag { background: #e1f5fe; color: #01579b; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #b3e5fc; }
+
+        .project-item { background: white; border-radius: 12px; margin-bottom: 40px; overflow: hidden; display: flex; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: 0.3s; min-height: 280px; }
+        .project-item:hover { transform: translateY(-5px); }
+        
+        .project-image {
+            flex: 1;
+            background-color: var(--placeholder-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            min-width: 320px;
+            overflow: hidden;
+            border-right: 1px solid #eee;
+        }
+        .project-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .project-content { flex: 1.5; padding: 25px; }
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .award-badge { background: #ffd700; color: #5d4037; padding: 3px 10px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; flex-shrink: 0; margin-left: 10px; }
+        .tech-list { font-size: 0.85rem; color: #636e72; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .demo-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .demo-card:hover { transform: translateY(-5px); }
+        .demo-img-box { height: 180px; background: var(--placeholder-bg); overflow: hidden; }
+        .demo-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .demo-info { padding: 20px; }
+
+        .exp-item { border-left: 2px solid var(--tech-cyan); padding-left: 25px; position: relative; margin-bottom: 30px; }
+        .exp-item::before { content: ""; width: 12px; height: 12px; background: var(--tech-cyan); position: absolute; left: -7px; top: 5px; border-radius: 50%; }
+
+        footer { background: #001f3f; color: #ccc; text-align: center; padding: 50px 0; font-size: 0.9rem; }
+
+        @media (max-width: 992px) {
+            .project-item { flex-direction: column; }
+            .project-image { min-width: 100%; height: 220px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">WEI JIANMING</div>
+        <ul>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">项目案例</a></li>
+            <li><a href="#demos">Demo秀</a></li>
+            <li><a href="#intern">实习经历</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="profile-photo">
+            <img src="个人照.png" alt="韦建名">
+        </div>
+        <h1>韦建名</h1>
+        <p>求职意向：硬件研发工程师</p>
+        <div class="contact-fast">
+            <span>📞 18777453114</span>
+            <span>📧 1916462129@qq.com</span>
+            <span>📍 桂林电子科技大学</span>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="info-grid">
+            <div class="card">
+                <h3 style="margin-bottom:15px;">教育背景</h3>
+                <p><strong>桂林电子科技大学</strong> (2023.09 - 2027.06)</p>
+                <p>本科 · 通信工程专业</p>
+                <div class="skill-tags" style="margin-top:20px;">
+                    <span class="tag">电路分析 (94)</span>
+                    <span class="tag">模拟电子技术 (86)</span>
+                    <span class="tag">数字电子技术 (89)</span>                    
+                    <span class="tag">通信电子电路 (87)</span>
+                    <span class="tag">C语言 (95)</span>
+                </div>
+            </div>
+            <div class="card" id="skills">
+                <h3 style="margin-bottom:15px;">核心技能</h3>
+                <p style="font-size: 0.9rem; color: #666;">专注于高速信号采集、射频电路与硬件整板设计</p>
+                <div class="skill-tags">
+                    <span class="tag">Altium Designer</span>
+                    <span class="tag">立创EDA</span>
+                    <span class="tag">6层高速板Layout</span>
+                    <span class="tag">BGA植球/QFN焊接</span>
+                    <span class="tag">频谱仪/矢网仪/LCR表</span>
+                    <span class="tag">STM32/ZYNQ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section" style="background: #fff;">
+        <h2 class="section-title">核心项目经验</h2>
+        
+        <div class="project-item">
+            <div class="project-image">
+                <img src="收音机.jpg" alt="自动接收机">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <h3>基于SI4730的简易自动接收机</h3>
+                    <span class="award-badge">2025 电赛 · 全国一等奖</span>
+                </div>
+                <p>设计 88MHz-108MHz 全自动射频接收系统，实现了对微弱 FM/AM 信号的高灵敏度识别与解调。</p>
+                <ul style="margin: 10px 0 0 20px; font-size: 0.85rem;">
+                    <li>自研 LNA 低噪声放大器，支持 -95dBm 极弱信号稳定接收。</li>
+                    <li>设计 TPS82130 电源分配网络，功耗控制在 5V/200mA 以内。</li>
+                    <li>负责硬件架构、PCB设计及音频功放滤波电路优化。</li>
+                </ul>
+                <div class="tech-list">核心技术：STM32H7IIT4 | SI4730 | ADE-6 混频 | 射频调试</div>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-image">
+                <img src="SDR.jpg" alt="SDR平台">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <h3>ZYNQ + AD9361 软件无线电硬件平台</h3>
+                    <span class="award-badge" style="background:#bdc3c7;">2025 ICT大赛 · 全国二等奖</span>
+                </div>
+                <p>作为项目负责人，开发基于 ZYNQ-7020 的高性能 SDR 平台，部署 DQPSK 全双工传输系统。</p>
+                <ul style="margin: 10px 0 0 20px; font-size: 0.85rem;">
+                    <li>独立完成 6层高密度PCB 布局布线，严格执行 50Ω 阻抗控制。</li>
+                    <li>通过 EN/PG 信号链控制多电压域上电时序，确保系统稳定。</li>
+                    <li>实现数模射频物理隔离，优化信号完整性（SI）。</li>
+                </ul>
+                <div class="tech-list">核心技术：ZYNQ-7020 | AD9361 | 6层板Layout | 上电时序控制</div>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-image">
+                <img src="温度检测.jpg" alt="温度监测系统">
+            </div>
+            <div class="project-content">
+                <div class="project-header">
+                    <h3>高精度全双工温度监测系统</h3>
+                    <span class="award-badge" style="background:#eee; color:#666;">2024 桂电电赛 · 一等奖</span>
+                </div>
+                <p>基于 T117Z 传感器设计的高性价比工业级测温系统，通过两级电源优化实现高精度采集。</p>
+                <ul style="margin: 10px 0 0 20px; font-size: 0.85rem;">
+                    <li>设计 TPS5430 + AMS1117 电源树，支持 6V-36V 工业级宽压输入。</li>
+                    <li>实现滑动均值与卡尔曼滤波算法，实测精度可达 0.5℃ 以内。</li>
+                    <li>独立完成原理图、Layout 及上位机数据可视化全链路开发。</li>
+                </ul>
+                <div class="tech-list">核心技术：STM32F103 | T117Z | 宽压电源设计 | 滤波算法</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section">
+        <h2 class="section-title">Demo 原型秀 (Hardware Demos)</h2>
+        <p style="margin-bottom: 30px; color: #666;">记录了一些独立设计的实验性功能模块，专注于信号链完整性与高性能电源架构的验证。</p>
+        
+        <div class="demo-grid">
+            <div class="demo-card">
+                <div class="demo-img-box">
+                    <img src="高速ADDA卡.jpg" alt="高速ADDA卡">
+                </div>
+                <div class="demo-info">
+                    <h3 style="font-size: 1.1rem; color: var(--main-blue); margin-bottom: 8px;">高速信号采集卡</h3>
+                    <p style="font-size: 0.85rem; color: #555;">验证了 <b>LTC2208</b> (ADC) 与 <b>MAX5885</b> (DAC) 链路，<b>支持 60MHz以下模拟信号输入以及最高200MHz时钟传输</b>。严格执行 100Ω/50Ω 阻抗控制与全链路等长约束；前端采用 <b>ADA4932</b> 差分驱动与 <b>AD8045</b> 转换输出，确保了高速信号的完整性。</p>
+                </div>
+            </div>
+
+            <div class="demo-card">
+                <div class="demo-img-box">
+                    <img src="ads131.jpg" alt="高精度采样卡">
+                </div>
+                <div class="demo-info">
+                    <h3 style="font-size: 1.1rem; color: var(--main-blue); margin-bottom: 8px;">24位四通道高精度同步采样卡</h3>
+                    <p style="font-size: 0.85rem; color: #555;">基于 <b>ADS131A04</b> 设计，实现 24位超高分辨率采样。前端通过 <b>THS4531</b> 全差分调理，配合低噪声模拟电源，经算法校正后具备 <b>微伏级（μV）信号感知能力</b>，适用于工业级微弱传感器信号监测。</p>
+                </div>
+            </div>
+
+            <div class="demo-card">
+                <div class="demo-img-box">
+                    <img src="电源.jpg" alt="高性能正负电源">
+                </div>
+                <div class="demo-info">
+                    <h3 style="font-size: 1.1rem; color: var(--main-blue); margin-bottom: 8px;">超低噪声高精度正负电源模块</h3>
+                    <p style="font-size: 0.85rem; color: #555;">采用 <b>DCDC + LDO</b> 二级降压架构。先由 <b>TPS82130</b> 降压并转换出负压（满载纹波 < 30mV），再经 <b>TPS7A4701/3301</b> 超低噪声 LDO 线性稳压，最终实现 <b>输出纹波 < 10mV</b> 的极净正负电源轨，专为高性能模拟前端供电。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="intern" class="section" style="background: #fff;">
+        <h2 class="section-title">实习经历</h2>
+        <div class="exp-item">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <strong>珠海全志科技股份有限公司 (Allwinner)</strong>
+                <span>2026.01 - 2026.03</span>
+            </div>
+            <p style="color: var(--tech-cyan); font-weight: bold; margin-bottom: 10px;">方案硬件工程师（实习）</p>
+            <ul style="margin-left: 20px; font-size: 0.9rem;">
+                <li>负责测试板物料核对及元器件焊接（涵盖 0201、BGA 封装）。</li>
+                <li>协助完成硬件功能及 SI/PI 信号/电源完整性性能测试。</li>
+                <li>利用万用表、示波器排查板卡短路、焊接故障并进行维修。</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>热爱电子信息，追求硬件极致。期待加入您的团队！</p>
+        <p style="margin-top: 10px; font-size: 0.7rem;">© 2026 韦建名 · 桂林电子科技大学 通信工程专业</p>
+    </footer>
+
+</body>
+</html>
